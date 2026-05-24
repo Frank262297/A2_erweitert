@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mission Nice – Französisch A2 Quiz</title>
+<style>
+  :root{
+    --bg1:#11002b; --bg2:#30136b; --card:#ffffff; --ink:#211c33;
+    --purple:#6d28d9; --cyan:#06b6d4; --gold:#fbbf24; --green:#16a34a; --red:#dc2626;
+    --soft:#f3efff;
+  }
+  *{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:radial-gradient(circle at 20% 0%,#4c1d95 0,#1d0b46 45%,#090018 100%);color:#fff;min-height:100vh;}
+  .wrap{max-width:930px;margin:0 auto;padding:18px}.top{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-bottom:12px}.brand{font-weight:900;font-size:22px;letter-spacing:-.5px}.brand span{color:var(--gold)}
+  .pill{background:#fff;color:#3b0764;border-radius:999px;padding:8px 14px;font-weight:800;box-shadow:0 6px 18px rgba(0,0,0,.2)}
+  .progress{height:12px;background:rgba(255,255,255,.18);border-radius:999px;overflow:hidden;margin:10px 0 8px}.bar{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--gold));transition:.35s}.small{opacity:.75;font-size:13px;text-align:center;margin-bottom:12px}
+  .screen{display:none}.screen.active{display:block}.hero{background:linear-gradient(135deg,#fff,#efe7ff);color:var(--ink);border-radius:24px;padding:28px;box-shadow:0 18px 50px rgba(0,0,0,.35);overflow:hidden;position:relative}.hero:after{content:"🇫🇷";position:absolute;right:20px;top:8px;font-size:78px;opacity:.16}.hero h1{margin:0 0 8px;font-size:34px}.hero p{font-size:17px;line-height:1.45}.btn{border:0;border-radius:16px;padding:14px 20px;font-weight:900;font-size:16px;cursor:pointer;box-shadow:0 5px 0 rgba(0,0,0,.25);transition:.1s}.btn:active{transform:translateY(2px);box-shadow:0 3px 0 rgba(0,0,0,.25)}.btn.primary{background:var(--gold);color:#2d0e6b}.btn.next{background:#fff;color:#4c1d95;width:100%;margin-top:12px;display:none}.btn.ghost{background:#e9d5ff;color:#42116b}
+  .card{background:#fff;color:var(--ink);border-radius:22px;padding:22px;box-shadow:0 16px 45px rgba(0,0,0,.32)}.meta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}.tag{background:#ede9fe;color:#5b21b6;border-radius:999px;padding:6px 10px;font-size:13px;font-weight:800}.q{font-size:22px;font-weight:900;margin:8px 0 16px;line-height:1.25}.scene{background:linear-gradient(135deg,#dbeafe,#ecfeff);border:2px dashed #67e8f9;border-radius:18px;padding:18px;margin-bottom:14px;font-size:46px;text-align:center}.scene small{display:block;font-size:14px;color:#334155;margin-top:6px}.answers{display:grid;grid-template-columns:1fr 1fr;gap:12px}.ans{border:0;border-radius:16px;padding:15px 14px;text-align:left;font-weight:800;font-size:16px;color:#fff;cursor:pointer;min-height:64px;box-shadow:0 4px 0 rgba(0,0,0,.28)}.ans:nth-child(1){background:#e11d48}.ans:nth-child(2){background:#2563eb}.ans:nth-child(3){background:#ca8a04}.ans:nth-child(4){background:#16a34a}.ans.correct{outline:4px solid #22c55e;filter:brightness(1.1)}.ans.wrong{filter:grayscale(.7) brightness(.55);box-shadow:none}.ans:disabled{cursor:default}
+  .feedback{min-height:38px;margin-top:12px;font-weight:800}.ok{color:#16a34a}.bad{color:#dc2626}.writebox{width:100%;border:2px solid #ddd;border-radius:14px;padding:14px;font-size:16px;min-height:86px;resize:vertical}.hint{background:#f8fafc;border-left:5px solid #a78bfa;border-radius:12px;padding:12px;margin-top:10px;color:#334155}.checklist label{display:block;background:#f8fafc;border:1px solid #e5e7eb;margin:8px 0;border-radius:12px;padding:12px}.wordbank{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.chip{background:#ede9fe;color:#5b21b6;padding:8px 10px;border-radius:999px;font-weight:800}.gapline{line-height:2.5;font-size:18px}.blank{display:inline-block;min-width:105px;border-bottom:3px solid #8b5cf6;margin:0 4px;text-align:center;font-weight:900;color:#5b21b6}.final{text-align:center}.scorebig{font-size:62px;font-weight:1000;color:#fbbf24}.stars{font-size:42px}.table{width:100%;border-collapse:collapse;margin-top:10px}.table th,.table td{border-bottom:1px solid #e5e7eb;padding:10px;text-align:left}.teacher{margin-top:18px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:18px;padding:14px}.teacher summary{cursor:pointer;font-weight:900}.teacher pre{white-space:pre-wrap;background:#fff;color:#111;border-radius:12px;padding:14px;overflow:auto}
+  @media(max-width:650px){.answers{grid-template-columns:1fr}.hero h1{font-size:28px}.q{font-size:19px}.wrap{padding:12px}.scene{font-size:38px}.top{align-items:flex-start}.pill{font-size:13px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><div class="brand">Mission <span>Nice</span> 🇫🇷</div><div class="pill">Punkte: <span id="score">0</span> / <span id="max">0</span></div></div>
+  <div class="progress"><div id="bar" class="bar"></div></div><div id="counter" class="small">Bereit?</div>
+
+  <section id="start" class="screen active">
+    <div class="hero">
+      <h1>Französisch A2: Mission Nice</h1>
+      <p>Du bist Reise-Reporter/in in Nizza. Sammle Punkte mit Grammatik, Wortschatz, kleinen Schreibaufgaben und einer Mini-Szene. Manche Aufgaben werden automatisch bewertet, bei Schreibaufgaben vergleichst du deine Antwort mit einer Musterlösung.</p>
+      <p><b>Inhalte:</b> Adjektive, passé composé, futur proche, pronomen, Alltagsdialoge, Wegbeschreibung, kleine Texte.</p>
+      <button class="btn primary" onclick="startQuiz()">Mission starten 🚀</button>
+    </div>
+  </section>
+
+  <section id="quiz" class="screen"><div id="card" class="card"></div></section>
+  <section id="end" class="screen"><div class="card final" id="endCard"></div></section>
+
+  <!-- Lösungsschlüssel entfernt: Schüler-Version -->
+
+</div>
+<script>
+const items = [
+ {type:'mc', pts:1, tag:'Wortschatz', scene:'🌊🏖️', q:'Tu es à Nice. Quelle phrase passt am besten?', opts:['Je suis à la montagne.','Je suis au bord de la mer.','Je suis dans le métro.','Je suis à la ferme.'], ans:1, exp:'Au bord de la mer = am Meer.'},
+ {type:'mc', pts:1, tag:'Adjektive', q:'Wähle die richtige Form: « une ville très ___ »', opts:['joli','jolie','jolis','jolies'], ans:1, exp:'ville ist feminin Singular → jolie.'},
+ {type:'gap', pts:2, tag:'Adjektive einsetzen', q:'Setze die passenden Formen ein.', text:'Les maisons sont ___ et les rues sont ___.', blanks:['vieilles','étroites'], bank:['vieux','vieilles','étroit','étroites','moderne'], exp:'maisons/rues = feminin Plural.'},
+ {type:'mc', pts:1, tag:'Passé composé', q:'Gestern habe ich den Markt besucht.', opts:['Hier, je visite le marché.','Hier, j’ai visité le marché.','Demain, je vais visiter le marché.','Hier, je suis visiter le marché.'], ans:1, exp:'visiter → avoir + participé: j’ai visité.'},
+ {type:'gap', pts:2, tag:'Passé composé', q:'Ergänze im passé composé.', text:'Nous ___ le bus et nous ___ une glace.', blanks:['avons pris','avons mangé'], bank:['avons pris','sommes pris','avons mangé','mangeons','a mangé'], exp:'prendre und manger hier mit avoir.'},
+ {type:'mc', pts:1, tag:'Futur proche', q:'Morgen werde ich ein Museum besuchen.', opts:['Demain, je vais visiter un musée.','Demain, je visite un musée hier.','Je viens de visiter un musée.','Demain, j’ai visité un musée.'], ans:0, exp:'futur proche = aller + Infinitiv.'},
+ {type:'mc', pts:1, tag:'Pronomen', q:'Tu vois la mer ? — Oui, je ___ vois.', opts:['le','la','les','lui'], ans:1, exp:'la mer = féminin singulier → la.'},
+ {type:'mc', pts:1, tag:'Alltag', q:'Im Café: Du möchtest höflich ein Wasser bestellen.', opts:['Donne-moi eau !','Je veux eau.','Je voudrais un verre d’eau, s’il vous plaît.','Tu as une eau ?'], ans:2, exp:'Je voudrais ... s’il vous plaît = höfliche Bestellung.'},
+ {type:'sort', pts:2, tag:'Dialog ordnen', q:'Ordne den Mini-Dialog logisch.', lines:['Bonjour, je voudrais un billet pour le musée.','Bien sûr. Vous êtes étudiant ?','Oui, voici ma carte.','Très bien, ça fait cinq euros.'], exp:'Begrüßung → Wunsch → Rückfrage → Antwort → Preis.'},
+ {type:'write', pts:3, tag:'Schreiben', q:'Schreibe 3–4 Sätze: Was hast du gestern in Nizza gemacht? Benutze mindestens zwei passé-composé-Formen.', sample:'Hier, j’ai visité la vieille ville. J’ai mangé une glace au chocolat. Ensuite, j’ai pris des photos de la mer. C’était très beau.', checklist:['Mindestens 3 Sätze','Mindestens 2 Formen im passé composé','Ein Ort oder eine Aktivität in Nizza']},
+ {type:'mc', pts:1, tag:'Wegbeschreibung', scene:'🧭🏛️➡️☕', q:'Welche Anweisung bedeutet: „Geh geradeaus und dann nach rechts“?', opts:['Tourne à gauche et traverse la rue.','Va tout droit, puis tourne à droite.','Prends l’ascenseur et descends.','Reste ici et attends.'], ans:1, exp:'tout droit = geradeaus; à droite = rechts.'},
+ {type:'gap', pts:2, tag:'Mengen / Teilungsartikel', q:'Ergänze passend.', text:'Au marché, j’achète ___ tomates et ___ fromage.', blanks:['des','du'], bank:['du','de la','des','un','le'], exp:'des tomates (Plural), du fromage (maskulin, unbestimmte Menge).'},
+ {type:'write', pts:3, tag:'Kreativ schreiben', q:'Du schreibst eine WhatsApp an eine Freundin / einen Freund: Lade sie/ihn für Samstag nach Nizza ein. 4–5 Sätze.', sample:'Salut ! Samedi, je vais à Nice avec ma famille. Tu veux venir avec nous ? On va visiter la vieille ville et manger une pizza. Le train part à 10 heures. Réponds-moi vite !', checklist:['Begrüßung','Einladung','mindestens zwei Aktivitäten','Zeitangabe','passender Schluss']}
+];
+let idx=0, score=0, max=items.reduce((a,b)=>a+b.pts,0), answered=false;
+document.getElementById('max').textContent=max;
+function startQuiz(){show('quiz'); idx=0; score=0; render();}
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active')}
+function update(){document.getElementById('score').textContent=score;document.getElementById('counter').textContent=`Aufgabe ${Math.min(idx+1,items.length)} von ${items.length}`;document.getElementById('bar').style.width=((idx)/items.length*100)+'%'}
+function render(){answered=false; update(); const it=items[idx]; const c=document.getElementById('card');
+ let html=`<div class="meta"><span class="tag">${it.tag}</span><span><b>${it.pts}</b> Punkt${it.pts>1?'e':''}</span></div>`;
+ if(it.scene) html+=`<div class="scene">${it.scene}<small>Bildimpuls</small></div>`;
+ html+=`<div class="q">${idx+1}. ${it.q}</div>`;
+ if(it.type==='mc') html+=`<div class="answers">${it.opts.map((o,i)=>`<button class="ans" onclick="pick(${i})">${['▲','◆','●','■'][i]} &nbsp; ${o}</button>`).join('')}</div><div id="fb" class="feedback"></div><button id="next" class="btn next" onclick="next()">Weiter →</button>`;
+ if(it.type==='gap') html+=renderGap(it);
+ if(it.type==='sort') html+=renderSort(it);
+ if(it.type==='write') html+=renderWrite(it);
+ c.innerHTML=html;
+}
+function renderGap(it){
+ let n=0;
+ let shown=it.text.replaceAll('___',()=>`<span class="blank" contenteditable="true" data-n="${++n}">&nbsp;</span>`);
+ return `<div class="wordbank">${it.bank.map(w=>`<span class="chip">${w}</span>`).join('')}</div><div class="gapline">${shown}</div><div id="fb" class="feedback"></div><button class="btn ghost" onclick="checkGap()">Prüfen</button><button id="next" class="btn next" onclick="next()">Weiter →</button>`;
+}
+function checkGap(){ if(answered)return; answered=true; const it=items[idx]; const vals=[...document.querySelectorAll('.blank')].map(x=>x.textContent.trim().toLowerCase()); let ok=it.blanks.every((b,i)=>vals[i]===b.toLowerCase()); if(ok){score+=it.pts; fb.innerHTML=`<span class="ok">✓ Richtig!</span> ${it.exp}`} else {fb.innerHTML=`<span class="bad">✗ Lösung:</span> ${it.blanks.join(' / ')}. ${it.exp}`} document.getElementById('score').textContent=score; document.getElementById('next').style.display='block';}
+function renderSort(it){let shuffled=[...it.lines].sort(()=>Math.random()-.5);return `<p class="hint">Schreibe die Nummern 1–4 in die richtige Reihenfolge. Tipp: Diese Aufgabe bewertest du selbst.</p><table class="table"><tr><th>Nr.</th><th>Satz</th></tr>${shuffled.map((l,i)=>`<tr><td><input style="width:50px;padding:8px;border-radius:8px;border:1px solid #ddd" /></td><td>${l}</td></tr>`).join('')}</table><div id="fb" class="feedback"></div><button class="btn ghost" onclick="showSortAnswer()">Lösung anzeigen</button><button id="next" class="btn next" onclick="next()">Weiter →</button>`}
+function showSortAnswer(){ if(answered)return; answered=true; score+=items[idx].pts; fb.innerHTML=`<span class="ok">Musterlösung:</span><br>${items[idx].lines.map((l,i)=>`${i+1}. ${l}`).join('<br>')}`; document.getElementById('score').textContent=score; document.getElementById('next').style.display='block';}
+function renderWrite(it){return `<textarea class="writebox" placeholder="Schreibe hier deine Antwort ..."></textarea><div class="checklist">${it.checklist.map(x=>`<label><input type="checkbox"> ${x}</label>`).join('')}</div><div id="fb" class="feedback"></div><button class="btn ghost" onclick="showSample()">Musterlösung anzeigen</button><button id="next" class="btn next" onclick="next()">Weiter →</button>`}
+function showSample(){ if(answered)return; answered=true; let checked=[...document.querySelectorAll('.checklist input')].filter(x=>x.checked).length; let pts=Math.min(items[idx].pts, checked); score+=pts; fb.innerHTML=`<span class="ok">${pts} von ${items[idx].pts} Punkten nach Checkliste.</span><div class="hint"><b>Musterlösung:</b><br>${items[idx].sample}</div>`; document.getElementById('score').textContent=score; document.getElementById('next').style.display='block';}
+function pick(i){ if(answered)return; answered=true; const it=items[idx]; const bs=[...document.querySelectorAll('.ans')]; bs.forEach(b=>b.disabled=true); bs[it.ans].classList.add('correct'); if(i===it.ans){score+=it.pts; fb.innerHTML=`<span class="ok">✓ Richtig!</span> ${it.exp}`} else {bs[i].classList.add('wrong'); fb.innerHTML=`<span class="bad">✗ Falsch.</span> ${it.exp}`} document.getElementById('score').textContent=score; document.getElementById('next').style.display='block';}
+function next(){idx++; if(idx<items.length) render(); else end();}
+function end(){document.getElementById('bar').style.width='100%'; show('end'); let pct=Math.round(score/max*100); let msg=pct>=85?'Fantastisch! A2 sitzt schon sehr gut.':pct>=65?'Gut gemacht! Noch etwas üben, dann wird es sicherer.':'Weiter üben – die wichtigsten Grundlagen sind da.'; document.getElementById('endCard').innerHTML=`<div class="stars">🏆✨🇫🇷</div><h1>Mission beendet!</h1><div class="scorebig">${score} / ${max}</div><p><b>${pct}%</b> – ${msg}</p><button class="btn primary" onclick="startQuiz()">Nochmal spielen 🔄</button>`;}
+</script>
+</body>
+</html>
